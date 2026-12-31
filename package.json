@@ -1,0 +1,16 @@
+{
+  "name": "costco-optical-wait",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only live queue viewer for Costco Optical Waitwhile location pages",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "cf:dev": "npx wrangler dev",
+    "cf:deploy": "npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

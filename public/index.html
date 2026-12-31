@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Costco Optical Live Queue</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="header-left">
+          <h1>Costco Optical Live Queue</h1>
+          <p class="subtitle">Live waitlists · Pacific Time</p>
+        </div>
+        <div class="header-actions">
+          <div class="poll-pill" id="pollStatus" aria-live="polite">
+            <span class="dot" id="pollDot"></span>
+            <span id="pollText">Idle</span>
+          </div>
+          <button class="btn btn-primary" id="refreshBtn" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <section class="controls-card" aria-label="Choose Costco Optical stores">
+        <div class="presets-row" aria-label="Seattle and Puget Sound stores">
+          <span class="presets-label">Puget Sound:</span>
+          <div class="presets-list" id="presetsList"></div>
+          <button
+            class="preset-btn preset-add"
+            id="toggleAddBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="addLocationForm"
+          >+ Other store</button>
+        </div>
+
+        <form class="add-form hidden" id="addLocationForm">
+          <label class="sr-only" for="locationInput">Add a Costco store code or Waitwhile link</label>
+          <input
+            id="locationInput"
+            type="text"
+            placeholder="Paste a Waitwhile link or store code (e.g., costcoopt-00006)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="btn btn-secondary" type="submit">Add Store</button>
+        </form>
+
+        <div class="poll-controls">
+          <label class="toggle">
+            <input type="checkbox" id="autoRefreshToggle" checked />
+            <span>Auto-update</span>
+          </label>
+        </div>
+      </section>
+
+      <div id="globalError" class="alert alert-error hidden" role="alert"></div>
+
+      <main id="locationsContainer" class="locations-grid" aria-live="polite">
+        <div class="empty-state">Checking Costco Optical lines…</div>
+      </main>
+
+      <footer class="footer">
+        <span>View-only — checking this page never puts you in line.</span>
+        <span>Wait times aren't shared online by Costco Optical.</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
