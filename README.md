@@ -1,4 +1,4 @@
-# Costco Optical Live Queue
+# hundred-eyeliners
 
 A lightweight, zero-dependency, **read-only** live queue viewer for Costco Optical Waitwhile location pages (defaulting to Tukwila #6, Kirkland #8, Redmond #1225, and Lynnwood #1190).
 
